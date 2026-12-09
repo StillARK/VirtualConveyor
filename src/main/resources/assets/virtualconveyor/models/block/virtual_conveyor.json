@@ -478,8 +478,8 @@
     }
   ],
   "textures": {
-    "particle": "immersiveengineering:block/conveyor/conveyor",
-    "conveyor": "immersiveengineering:block/conveyor/conveyor",
+    "particle": "virtualconveyor:block/conveyor_animated",
+    "conveyor": "virtualconveyor:block/conveyor_animated",
     "wall": "immersiveengineering:block/conveyor/casing_full"
   }
 }
