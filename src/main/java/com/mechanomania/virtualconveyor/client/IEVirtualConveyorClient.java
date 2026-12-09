@@ -23,7 +23,7 @@ public final class IEVirtualConveyorClient {
         for (Supplier<BlockEntityType<?>> supplier : ConveyorBeltBlockEntity.BE_TYPES.values()) {
             BlockEntityType<?> type = supplier.get();
             if (type != null && registered.add(type)) {
-                event.registerBlockEntityRenderer((BlockEntityType) type, ctx -> new IEVirtualConveyorRenderer());
+                event.registerBlockEntityRenderer((BlockEntityType) type, IEVirtualConveyorRenderer::new);
             }
         }
 
@@ -31,7 +31,7 @@ public final class IEVirtualConveyorClient {
                 ? null
                 : ConveyorBeltBlockEntity.BE_TYPES.get(BasicConveyor.TYPE).get();
         if (basic != null && registered.add(basic)) {
-            event.registerBlockEntityRenderer((BlockEntityType) basic, ctx -> new IEVirtualConveyorRenderer());
+            event.registerBlockEntityRenderer((BlockEntityType) basic, IEVirtualConveyorRenderer::new);
         }
     }
 
