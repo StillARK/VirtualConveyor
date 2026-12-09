@@ -41,7 +41,6 @@ repositories {
 
 dependencies {
     compileOnly "blusunrize.immersiveengineering:ImmersiveEngineering:${ie_version}"
-    compileOnly "malte0811:DualCodecs:0.1.2"
 }
 
 jar {
