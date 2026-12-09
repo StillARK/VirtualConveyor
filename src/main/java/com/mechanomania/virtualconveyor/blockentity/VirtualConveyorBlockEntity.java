@@ -10,6 +10,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -101,6 +102,7 @@ public class VirtualConveyorBlockEntity extends BlockEntity {
             return;
         }
         conveyor.pickUpDroppedItems(level, pos);
+        conveyor.transportEntities(level, pos, state);
 
         if (conveyor.items.isEmpty()) {
             return;
@@ -159,6 +161,49 @@ public class VirtualConveyorBlockEntity extends BlockEntity {
         if (changed) {
             setChangedAndSync();
         }
+    }
+
+    private void transportEntities(Level level, BlockPos pos, BlockState state) {
+        Direction facing = state.getValue(VirtualConveyorBlock.FACING);
+        AABB area = new AABB(
+                pos.getX(),
+                pos.getY(),
+                pos.getZ(),
+                pos.getX() + 1,
+                pos.getY() + 1.15,
+                pos.getZ() + 1
+        );
+
+        for (Entity entity : level.getEntitiesOfClass(Entity.class, area)) {
+            if (entity instanceof ItemEntity) {
+                continue;
+            }
+            if (entity instanceof net.minecraft.world.entity.player.Player player && player.isShiftKeyDown()) {
+                continue;
+            }
+            if (entity.isPassenger()) {
+                continue;
+            }
+            entity.setDeltaMovement(
+                    facing.getStepX() * 0.12,
+                    entity.getDeltaMovement().y,
+                    facing.getStepZ() * 0.12
+            );
+        }
+    }
+
+    public ItemStack extractOne() {
+        if (items.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        BeltItem item = items.get(0);
+        ItemStack result = item.stack.copyWithCount(1);
+        item.stack.shrink(1);
+        if (item.stack.isEmpty()) {
+            items.remove(0);
+        }
+        setChangedAndSync();
+        return result;
     }
 
     private static ItemStack insertIntoOutput(Level level, BlockPos pos, Direction facing, ItemStack stack) {
