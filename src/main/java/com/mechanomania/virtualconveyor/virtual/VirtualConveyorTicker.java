@@ -17,6 +17,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
@@ -42,19 +43,17 @@ public final class VirtualConveyorTicker {
                 continue;
             }
 
-            Iterator<BlockPos> iterator = positions.iterator();
-            while (iterator.hasNext()) {
-                BlockPos pos = iterator.next();
+            for (BlockPos pos : new ArrayList<>(positions)) {
                 BlockEntity blockEntity = level.getBlockEntity(pos);
                 if (!(blockEntity instanceof VirtualConveyorAccess access)
                         || !(blockEntity instanceof ConveyorBeltBlockEntity<?> conveyor)) {
-                    iterator.remove();
+                    positions.remove(pos);
                     continue;
                 }
 
                 tick(level, pos, conveyor, access);
                 if (access.virtualItems().isEmpty()) {
-                    iterator.remove();
+                    positions.remove(pos);
                 }
             }
         }
