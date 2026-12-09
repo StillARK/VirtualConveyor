@@ -28,7 +28,7 @@ import java.util.List;
 
 public class VirtualConveyorBlockEntity extends BlockEntity {
     public static final int MAX_ITEMS = 32;
-    private static final float SPEED = 0.115F;
+    private static final float SPEED = 0.1F;
 
     public static final class BeltItem {
         public ItemStack stack;
@@ -102,7 +102,6 @@ public class VirtualConveyorBlockEntity extends BlockEntity {
             return;
         }
         conveyor.pickUpDroppedItems(level, pos);
-        conveyor.transportEntities(level, pos, state);
 
         if (conveyor.items.isEmpty()) {
             return;
@@ -163,34 +162,40 @@ public class VirtualConveyorBlockEntity extends BlockEntity {
         }
     }
 
-    private void transportEntities(Level level, BlockPos pos, BlockState state) {
-        Direction facing = state.getValue(VirtualConveyorBlock.FACING);
-        AABB area = new AABB(
-                pos.getX(),
-                pos.getY(),
-                pos.getZ(),
-                pos.getX() + 1,
-                pos.getY() + 1.15,
-                pos.getZ() + 1
-        );
-
-        for (Entity entity : level.getEntitiesOfClass(Entity.class, area)) {
-            if (entity instanceof ItemEntity) {
-                continue;
-            }
-            if (entity instanceof net.minecraft.world.entity.player.Player) {
-                // Player movement is client-authoritative; handled in the client tick event.
-                continue;
-            }
-            if (entity.isPassenger()) {
-                continue;
-            }
-            entity.setDeltaMovement(
-                    facing.getStepX() * 0.12,
-                    entity.getDeltaMovement().y,
-                    facing.getStepZ() * 0.12
-            );
+    public void onEntityCollision(Level level, BlockState state, BlockPos pos, Entity entity) {
+        if (!entity.isAlive() || entity instanceof ItemEntity || entity.isPassenger()) {
+            return;
         }
+        if (entity instanceof net.minecraft.world.entity.player.Player player
+                && (player.isShiftKeyDown() || player.getAbilities().flying)) {
+            return;
+        }
+
+        double relativeHeight = entity.getY() - pos.getY();
+        if (relativeHeight < 0 || relativeHeight >= 0.25) {
+            return;
+        }
+
+        Direction facing = state.getValue(VirtualConveyorBlock.FACING);
+        double vBase = 1.15;
+        double vX = 0.1 * vBase * facing.getStepX();
+        double vZ = 0.1 * vBase * facing.getStepZ();
+
+        if (facing.getAxis() == Direction.Axis.X) {
+            if (entity.getZ() > pos.getZ() + 0.55D) {
+                vZ = -0.1 * vBase;
+            } else if (entity.getZ() < pos.getZ() + 0.45D) {
+                vZ = 0.1 * vBase;
+            }
+        } else {
+            if (entity.getX() > pos.getX() + 0.55D) {
+                vX = -0.1 * vBase;
+            } else if (entity.getX() < pos.getX() + 0.45D) {
+                vX = 0.1 * vBase;
+            }
+        }
+
+        entity.setDeltaMovement(vX, entity.getDeltaMovement().y, vZ);
     }
 
     public ItemStack extractOne() {

@@ -13,6 +13,9 @@ A Create-style virtual-item conveyor for NeoForge 1.21.1.
 Items are stored in the belt instead of being spawned as item entities.
 '''
 
+[[mixins]]
+config = "virtualconveyor.mixins.json"
+
 [[dependencies.virtualconveyor]]
 modId = "neoforge"
 type = "required"
