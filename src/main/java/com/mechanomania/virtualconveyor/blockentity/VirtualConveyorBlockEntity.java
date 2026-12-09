@@ -28,7 +28,7 @@ import java.util.List;
 
 public class VirtualConveyorBlockEntity extends BlockEntity {
     public static final int MAX_ITEMS = 32;
-    private static final float SPEED = 0.05F;
+    private static final float SPEED = 0.115F;
 
     public static final class BeltItem {
         public ItemStack stack;
@@ -218,14 +218,26 @@ public class VirtualConveyorBlockEntity extends BlockEntity {
                 facing.getOpposite()
         );
         if (target == null) {
-            return stack;
+            dropAtEnd(level, pos, facing, stack);
+            return ItemStack.EMPTY;
         }
 
         ItemStack remaining = stack.copy();
         for (int slot = 0; slot < target.getSlots() && !remaining.isEmpty(); slot++) {
             remaining = target.insertItem(slot, remaining, false);
         }
-        return remaining;
+        if (!remaining.isEmpty()) {
+            dropAtEnd(level, pos, facing, remaining);
+        }
+        return ItemStack.EMPTY;
+    }
+
+    private static void dropAtEnd(Level level, BlockPos pos, Direction facing, ItemStack stack) {
+        double x = pos.getX() + 0.5 + facing.getStepX() * 0.62;
+        double z = pos.getZ() + 0.5 + facing.getStepZ() * 0.62;
+        ItemEntity entity = new ItemEntity(level, x, pos.getY() + 0.4, z, stack.copy());
+        entity.setDeltaMovement(facing.getStepX() * 0.08, 0.08, facing.getStepZ() * 0.08);
+        level.addFreshEntity(entity);
     }
 
     public void dropContents() {

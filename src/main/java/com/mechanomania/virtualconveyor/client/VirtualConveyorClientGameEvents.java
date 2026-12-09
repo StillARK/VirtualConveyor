@@ -17,7 +17,7 @@ public final class VirtualConveyorClientGameEvents {
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
-        if (!player.level().isClientSide || player.isShiftKeyDown()) {
+        if (!player.level().isClientSide || player.isShiftKeyDown() || !player.onGround()) {
             return;
         }
 
@@ -33,10 +33,11 @@ public final class VirtualConveyorClientGameEvents {
 
         Direction facing = state.getValue(VirtualConveyorBlock.FACING);
         Vec3 motion = player.getDeltaMovement();
+        double speed = 0.1 * 1.15;
         player.setDeltaMovement(
-                motion.x + facing.getStepX() * 0.08,
+                facing.getStepX() * speed,
                 motion.y,
-                motion.z + facing.getStepZ() * 0.08
+                facing.getStepZ() * speed
         );
     }
 
