@@ -1,4 +1,4 @@
-﻿package com.mechanomania.virtualconveyor.blockentity;
+package com.mechanomania.virtualconveyor.blockentity;
 
 import com.mechanomania.virtualconveyor.block.VirtualConveyorBlock;
 import net.minecraft.core.BlockPos;
