@@ -36,6 +36,12 @@ neoForge {
 repositories {
     mavenCentral()
     maven { url = 'https://maven.neoforged.net/releases' }
+    maven { url = 'https://maven.blamejared.com/' }
+}
+
+dependencies {
+    compileOnly "blusunrize.immersiveengineering:ImmersiveEngineering:${ie_version}"
+    compileOnly "malte0811:DualCodecs:0.1.2"
 }
 
 jar {

@@ -178,7 +178,8 @@ public class VirtualConveyorBlockEntity extends BlockEntity {
             if (entity instanceof ItemEntity) {
                 continue;
             }
-            if (entity instanceof net.minecraft.world.entity.player.Player player && player.isShiftKeyDown()) {
+            if (entity instanceof net.minecraft.world.entity.player.Player) {
+                // Player movement is client-authoritative; handled in the client tick event.
                 continue;
             }
             if (entity.isPassenger()) {

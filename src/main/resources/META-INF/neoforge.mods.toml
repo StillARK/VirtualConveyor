@@ -26,3 +26,10 @@ type = "required"
 versionRange = "[1.21.1,1.22)"
 ordering = "NONE"
 side = "BOTH"
+
+[[dependencies.virtualconveyor]]
+modId = "immersiveengineering"
+type = "required"
+versionRange = "[1.21.1-12.4.2-194,)"
+ordering = "AFTER"
+side = "BOTH"

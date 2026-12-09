@@ -3,6 +3,7 @@ package com.mechanomania.virtualconveyor.block;
 import com.mechanomania.virtualconveyor.ModBlockEntities;
 import com.mechanomania.virtualconveyor.blockentity.VirtualConveyorBlockEntity;
 import com.mojang.serialization.MapCodec;
+import blusunrize.immersiveengineering.api.IEProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -31,8 +32,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class VirtualConveyorBlock extends BaseEntityBlock {
     public static final MapCodec<VirtualConveyorBlock> CODEC = simpleCodec(VirtualConveyorBlock::new);
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    private static final VoxelShape SHAPE = Shapes.box(0.0, 0.0, 0.0, 1.0, 0.125, 1.0);
+    public static final DirectionProperty FACING = IEProperties.FACING_HORIZONTAL;
+    private static final VoxelShape SHAPE = Shapes.box(0.0, 0.0, 0.0, 1.0, 0.1875, 1.0);
 
     public VirtualConveyorBlock(BlockBehaviour.Properties properties) {
         super(properties);
