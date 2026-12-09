@@ -34,7 +34,7 @@ public class VirtualConveyorRenderer implements BlockEntityRenderer<VirtualConve
             poseStack.pushPose();
             poseStack.translate(
                     0.5 + facing.getStepX() * (progress - 0.5),
-                    0.3125,
+                    0.18,
                     0.5 + facing.getStepZ() * (progress - 0.5)
             );
             poseStack.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));

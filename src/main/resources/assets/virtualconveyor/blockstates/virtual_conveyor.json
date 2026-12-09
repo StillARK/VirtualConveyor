@@ -1,8 +1,20 @@
 {
   "variants": {
-    "facing=north": { "model": "virtualconveyor:block/virtual_conveyor" },
-    "facing=east": { "model": "virtualconveyor:block/virtual_conveyor" },
-    "facing=south": { "model": "virtualconveyor:block/virtual_conveyor" },
-    "facing=west": { "model": "virtualconveyor:block/virtual_conveyor" }
+    "facing=south": {
+      "model": "virtualconveyor:block/virtual_conveyor",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "virtualconveyor:block/virtual_conveyor",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "virtualconveyor:block/virtual_conveyor",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "virtualconveyor:block/virtual_conveyor",
+      "y": 270
+    }
   }
 }
