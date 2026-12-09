@@ -1,6 +1,20 @@
 {
-  "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "virtualconveyor:block/virtual_conveyor"
-  }
+    "particle": "virtualconveyor:block/virtual_conveyor",
+    "belt": "virtualconveyor:block/virtual_conveyor"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 4, 16],
+      "faces": {
+        "down": { "uv": [0, 0, 16, 16], "texture": "#belt", "cullface": "down" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#belt" },
+        "north": { "uv": [0, 12, 16, 16], "texture": "#belt" },
+        "south": { "uv": [0, 12, 16, 16], "texture": "#belt" },
+        "west": { "uv": [0, 12, 16, 16], "texture": "#belt" },
+        "east": { "uv": [0, 12, 16, 16], "texture": "#belt" }
+      }
+    }
+  ]
 }

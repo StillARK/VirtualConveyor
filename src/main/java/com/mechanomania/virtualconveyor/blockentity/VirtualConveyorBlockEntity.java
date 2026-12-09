@@ -10,8 +10,10 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -98,6 +100,8 @@ public class VirtualConveyorBlockEntity extends BlockEntity {
         if (level.isClientSide) {
             return;
         }
+        conveyor.pickUpDroppedItems(level, pos);
+
         if (conveyor.items.isEmpty()) {
             return;
         }
@@ -123,6 +127,37 @@ public class VirtualConveyorBlockEntity extends BlockEntity {
         if (changed) {
             conveyor.setChanged();
             level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+        }
+    }
+
+    private void pickUpDroppedItems(Level level, BlockPos pos) {
+        if (items.size() >= MAX_ITEMS) {
+            return;
+        }
+
+        AABB pickupArea = new AABB(
+                pos.getX(),
+                pos.getY() + 0.2,
+                pos.getZ(),
+                pos.getX() + 1,
+                pos.getY() + 1.3,
+                pos.getZ() + 1
+        );
+        boolean changed = false;
+        for (ItemEntity itemEntity : level.getEntitiesOfClass(ItemEntity.class, pickupArea)) {
+            if (items.size() >= MAX_ITEMS) {
+                break;
+            }
+            ItemStack stack = itemEntity.getItem();
+            if (stack.isEmpty()) {
+                continue;
+            }
+            items.add(new BeltItem(stack.copy(), 0.0F));
+            itemEntity.discard();
+            changed = true;
+        }
+        if (changed) {
+            setChangedAndSync();
         }
     }
 
