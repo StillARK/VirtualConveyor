@@ -1,0 +1,52 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = '1.21.1-0.1.0'
+group = 'com.mechanomania.virtualconveyor'
+base.archivesName = 'VirtualConveyor'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+    }
+
+    mods {
+        virtualconveyor {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.neoforged.net/releases' }
+}
+
+jar {
+    manifest {
+        attributes([
+                'Specification-Title'     : 'Virtual Conveyor',
+                'Specification-Vendor'    : 'Mechanomania',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.version,
+                'Implementation-Vendor'   : 'Mechanomania'
+        ])
+    }
+}

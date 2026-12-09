@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "virtualconveyor:block/virtual_conveyor" },
+    "facing=east": { "model": "virtualconveyor:block/virtual_conveyor" },
+    "facing=south": { "model": "virtualconveyor:block/virtual_conveyor" },
+    "facing=west": { "model": "virtualconveyor:block/virtual_conveyor" }
+  }
+}
