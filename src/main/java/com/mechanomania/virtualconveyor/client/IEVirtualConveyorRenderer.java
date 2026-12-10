@@ -32,11 +32,11 @@ public class IEVirtualConveyorRenderer implements BlockEntityRenderer<ConveyorBe
             poseStack.pushPose();
             poseStack.translate(
                     0.5 + facing.getStepX() * (progress - 0.5),
-                    0.25,
+                    0.2,
                     0.5 + facing.getStepZ() * (progress - 0.5)
             );
             poseStack.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
-            poseStack.scale(0.35F, 0.35F, 0.35F);
+            poseStack.scale(0.5F, 0.5F, 0.5F);
 
             Minecraft.getInstance().getItemRenderer().renderStatic(
                     item.stack,
